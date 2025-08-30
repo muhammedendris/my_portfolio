@@ -1,0 +1,1948 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+}
+
+:root {
+  /* Dark Futuristic Theme (default) */
+  --color-primary: #0F172A; /* Deep navy blue */
+  --color-secondary: #38BDF8; /* Vibrant cyan */
+  --color-secondary-dark: #0EA5E9; /* Slightly darker cyan for hover states */
+  --color-white: #FFFFFF;
+  --color-gray0: #F1F5F9;
+  --color-black: #000000;
+  --color-gray-1: #E2E8F0;
+  --color-gray-2: #94A3B8;
+  --color-gray-3: #64748B;
+  --color-gray-4: #475569;
+  --color-gray-5: #1E293B;
+  --color-gray-6: #0F172A;
+  --color-accent: #8B5CF6; /* Purple accent for variety */
+  --br-sm-2: 14px;
+  --box-shadow: 0 3px 15px rgba(15, 23, 42, 0.3);
+  --transition-speed: 0.4s;
+  
+  /* Light Warm Theme (will be applied with .light-mode class) - New color scheme */
+  --color-primary-light: #FFF8F0; /* Warm cream background */
+  --color-secondary-light: #FF6B35; /* Vibrant orange */
+  --color-secondary-dark-light: #E85A2A; /* Slightly darker orange for hover states */
+  --color-white-light: #2A2A2A; /* Dark gray text for contrast */
+  --color-gray0-light: #3D3D3D;
+  --color-black-light: #FFFFFF;
+  --color-gray-1-light: #4A4A4A;
+  --color-gray-2-light: #6D6D6D;
+  --color-gray-3-light: #909090;
+  --color-gray-4-light: #C7C7C7;
+  --color-gray-5-light: #E5E5E5;
+  --color-gray-6-light: #F9F9F9;
+  --color-accent-light: #7B2CBF; /* Rich purple accent that complements orange */
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 1.1rem;
+  transition: all var(--transition-speed) ease-in-out;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Screen reader only class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Light Mode Class */
+.light-mode {
+  --color-primary: var(--color-primary-light);
+  --color-secondary: var(--color-secondary-light);
+  --color-white: var(--color-white-light);
+  --color-gray0: var(--color-gray0-light);
+  --color-black: var(--color-black-light);
+  --color-gray-1: var(--color-gray-1-light);
+  --color-gray-2: var(--color-gray-2-light);
+  --color-gray-3: var(--color-gray-3-light);
+  --color-gray-4: var(--color-gray-4-light);
+  --color-gray-5: var(--color-gray-5-light);
+  --color-gray-6: var(--color-gray-6-light);
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+}
+
+header {
+  height: 100vh;
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+section {
+  min-height: 100vh; /* Changed from fixed height to minimum height */
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3rem 18rem;
+  overflow-y: auto; /* Allow scrolling within sections */
+}
+
+.section {
+  transform: translateY(-100%) scale(0);
+  transition: all var(--transition-speed) ease-in-out;
+  background-color: var(--color-primary);
+  visibility: hidden;
+  position: fixed;
+  height: 100vh; /* Fixed height to viewport height */
+  width: 100%;
+  overflow-y: auto; /* Allow scrolling within sections */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-secondary) var(--color-primary);
+  top: 60px; /* Account for header height */
+  bottom: 0; /* Ensure it extends to bottom of viewport */
+  padding-bottom: 60px; /* Add padding at bottom for better scrolling experience */
+}
+
+/* Custom scrollbar for webkit browsers */
+.section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.section::-webkit-scrollbar-track {
+  background: var(--color-primary);
+}
+
+.section::-webkit-scrollbar-thumb {
+  background-color: var(--color-secondary);
+  border-radius: 20px;
+}
+
+.sec1 {
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  z-index: 10;
+}
+
+.sec2, .sec3, .sec4, .sec5 {
+  visibility: hidden;
+  transform: translateY(0) scale(1);
+  z-index: 9;
+}
+
+.active {
+  visibility: visible;
+  animation: scaleAnimation 1s ease-in-out forwards; /* Added 'forwards' to maintain final animation state */
+  transform: translateY(0) scale(1) !important; /* Override the transform property to ensure visibility */
+  z-index: 100; /* Increased z-index to ensure proper stacking */
+  height: calc(100vh - 60px); /* Adjust height to account for header */
+  overflow-y: auto; /* Ensure active section is scrollable */
+}
+
+@keyframes scaleAnimation {
+  0% {
+    transform: translateX(-100%) scaleY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Renamed from .headerr to .header-nav for better semantics */
+.header-nav {
+  z-index: 1000; /* Higher z-index to ensure it stays on top */
+  position: fixed;
+  width: 100%;
+  display: flex;
+  background-color: var(--color-gray-6);
+  height: 60px; /* Increased height for better visibility and touch targets */
+  top: 0;
+  align-items: center; /* Center items vertically */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Add subtle shadow */
+  transition: all var(--transition-speed) ease-in-out;
+}
+
+.light-mode .header-nav {
+  background-color: var(--color-gray-5-light);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio {
+  margin-left: 20px;
+  font-weight: bold;
+  color: var(--color-secondary);
+  font-size: 1.3rem; /* Larger font for better visibility */
+  transition: all var(--transition-speed) ease-in-out;
+}
+
+.portfolio:hover {
+  transform: translateY(-2px);
+}
+
+.controlls {
+  width: 60%; /* Increased width for better spacing */
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: center; /* Center navigation items */
+  gap: 1.5rem; /* Use gap for consistent spacing */
+  align-items: center; /* Center items vertically */
+}
+
+.active-btn {
+  background-color: var(--color-secondary) !important;
+  transition: all var(--transition-speed) ease-in-out;
+  transform: translateY(-3px); /* Slight lift effect */
+  box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+}
+
+.active-btn i {
+  color: var(--color-white) !important;
+}
+
+.control {
+  padding: 1rem;
+  cursor: pointer;
+  background-color: var(--color-gray-4);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%; /* Make controls circular */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.5rem 0;
+  box-shadow: var(--box-shadow);
+  transition: all var(--transition-speed) ease-in-out;
+  border: none; /* Remove default button border */
+}
+
+.control:hover {
+  background-color: var(--color-secondary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+}
+
+.control:focus {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.control i {
+  font-size: 1.2rem;
+  color: var(--color-gray-2);
+  pointer-events: none;
+  transition: all var(--transition-speed) ease-in-out;
+}
+
+.control:hover i {
+  color: var(--color-white);
+}
+
+.day-night {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--color-gray-2);
+  transition: all var(--transition-speed) ease-in-out;
+  background: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001; /* Ensure it's above other elements */
+}
+
+.day-night:hover {
+  color: var(--color-secondary);
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+.day-night:focus {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.day-night i {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*home content*/
+.home-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 100%;
+}
+
+.left-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.left-header .L-shape {
+  transition: all 0.4s ease-in-out;
+  width: 65%;
+  height: 100%;
+  background-color: var(--color-secondary);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  clip-path: polygon(0 0, 46% 0, 79% 100%, 0% 100%);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); /* Subtle glow effect */
+}
+
+.left-header .image {
+  border-radius: var(--br-sm-2);
+  height: 95%;
+  width: 68%;
+  margin-left: 4rem;
+  margin-top: 0.5rem;
+  top: 20%;
+  right: 20%;
+  bottom: 10%;
+  background-color: transparent;
+  transition: all 0.4s ease-in-out;
+  z-index: -1;
+}
+
+.left-header .image img {
+  width: 90%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease-in-out;
+  filter: grayscale(100%);
+}
+
+.left-header .image img:hover {
+  filter: grayscale(0);
+}
+
+.right-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 18rem;
+}
+
+.right-header .name {
+  font-size: 3rem;
+}
+
+.right-header .name span {
+  color: var(--color-secondary);
+}
+
+p {
+  margin: 1.5rem 0;
+  line-height: 2rem;
+}
+
+.btn-con {
+  display: flex;
+  align-self: flex-start;
+}
+
+.main-btn {
+  border-radius: 30px;
+  color: inherit;
+  font-weight: 600;
+  position: relative;
+  border: 1px solid var(--color-secondary);
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  overflow: hidden;
+}
+
+.main-btn .btn-text {
+  padding: 0 2rem;
+}
+
+.main-btn .btn-icon {
+  background-color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 1rem;
+}
+
+.main-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateX(100%);
+  transition: all .4s ease-out;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-secondary);
+}
+
+.main-btn:hover::before {
+  transform: translateX(0);
+}
+
+/* about */
+.main-title {
+  text-align: center;
+}
+
+.main-title h2 {
+  position: relative;
+  text-transform: uppercase;
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.main-title h2 span {
+  color: var(--color-secondary);
+}
+
+.main-title h2 .big-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--color-gray-5);
+  transition: all .4s ease-in-out;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  font-size: 6.3rem;
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding-top: 3.5rem;
+  padding-bottom: 5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.right-about {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 2rem;
+}
+
+.about-item {
+  border: 1px solid var(--color-gray-5);
+  border-radius: 5px;
+  transition: all 0.4s ease-in-out;
+  box-shadow: 1px 2px 25px rgba(0, 0, 0, .1);
+}
+
+.about-item:hover {
+  cursor: default;
+  transform: translateY(-5px);
+  border: 1px solid var(--color-secondary);
+  box-shadow: 1px 4px 4px rgba(0, 0, 0, .32);
+}
+
+.abt-text {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.abt-text .large-text {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.abt-text .small-text {
+  padding-left: 3rem;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  color: var(--color-gray-1);
+  letter-spacing: 2px;
+}
+
+.abt-text .small-text::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 2rem;
+  height: 2px;
+  background-color: var(--color-gray-5);
+}
+
+.left-about {
+  padding-right: 5rem;
+}
+
+.left-about p {
+  line-height: 2rem;
+  padding: 1rem;
+  color: var(--color-gray-1);
+}
+
+.left-about h4 {
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+.stat-title {
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 3.5rem 0;
+  position: relative;
+}
+
+.stat-title::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 40%;
+  height: 1px;
+  background-color: var(--color-gray-5);
+  transform: translateX(-50%);
+}
+
+/* timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 3rem;
+  border-left: 1px solid var(--color-gray-5);
+}
+
+.timeline-item .tl-icon {
+  position: absolute;
+  left: -27px;
+  top: 0;
+  background-color: var(--color-secondary);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-item .tl-icon i {
+  font-size: 1.3rem;
+}
+
+.timeline-item .tl-duration {
+  padding: .2rem .6rem;
+  background-color: var(--color-gray-5);
+  border-radius: 15px;
+  display: inline-block;
+  font-size: .8rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.timeline-item h5 {
+  padding: 1rem 0;
+  text-transform: uppercase;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.timeline-item h5 span {
+  color: var(--color-gray-2);
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.timeline-item p {
+  color: var(--color-gray-2);
+}
+
+.about-stats {
+  padding-bottom: 2rem;
+  /* Removed max-height constraint to allow full content visibility */
+}
+
+.progress-bars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 2rem;
+  padding: 20px;
+  background-color: var(--color-gray-6);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.light-mode .progress-bars {
+  background-color: var(--color-gray-5-light);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.progress-bar:hover {
+  background-color: rgba(56, 189, 248, 0.1);
+  transform: translateY(-3px);
+}
+
+.light-mode .progress-bar:hover {
+  background-color: rgba(2, 132, 199, 0.1);
+}
+
+.progress-bar .prog-title {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.progress-bar .progress-con {
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar .progress-con .prog-text {
+  color: var(--color-gray-2);
+}
+
+.progress-bar .progress-con .progress {
+  width: 100%;
+  height: .45rem;
+  background-color: var(--color-gray-4);
+  margin-left: 1rem;
+  position: relative;
+}
+
+.progress-bar .progress-con .progress span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--color-secondary);
+  transition: all .4s ease-in-out;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); /* Glow effect for progress bars */
+}
+
+/* Fix for skill bars */
+.progress-bar:nth-child(1) .progress-con .progress span {
+  width: 90%; /* HTML */
+}
+
+.progress-bar:nth-child(2) .progress-con .progress span {
+  width: 75%; /* JavaScript */
+}
+
+.progress-bar:nth-child(3) .progress-con .progress span {
+  width: 90%; /* Git */
+}
+
+.progress-bar:nth-child(4) .progress-con .progress span {
+  width: 70%; /* Tailwind */
+}
+
+.progress-bar:nth-child(5) .progress-con .progress span {
+  width: 60%; /* React */
+}
+
+.progress-bar:nth-child(6) .progress-con .progress span {
+  width: 80%; /* CSS */
+}
+
+/* portfolio */
+.port-text {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.portfolios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2rem;
+  margin-top: 3rem;
+}
+
+.portfolio-item {
+  position: relative;
+  border-radius: 15px;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.portfolio-item .hover-item {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-secondary);
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0);
+  transition: all .4s ease-in-out;
+  backdrop-filter: blur(5px); /* Modern blur effect */
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); /* Glow effect */
+}
+
+.portfolio-item .hover-item h3 {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+}
+
+.portfolio-item .hover-item .icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portfolio-item .hover-item .icons .icon {
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 1rem;
+  cursor: pointer;
+  transition: all .4s ease-in-out;
+}
+
+.portfolio-item .hover-item .icons .icon i {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin: 0 1rem;
+}
+
+.portfolio-item .hover-item .icons .icon:hover {
+  background-color: var(--color-white);
+}
+
+.portfolio-item .hover-item .icons .icon:hover i {
+  color: var(--color-primary);
+}
+
+.portfolio-item:hover .hover-item {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* certificate section - improved height */
+.blogs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2rem;
+  margin-top: 3rem;
+  /* Removed max-height constraint to allow full content visibility */
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.blog {
+  position: relative;
+  background-color: var(--color-gray-5);
+  border-radius: 10px;
+  box-shadow: 1px 1px 20px rgba(0, 0, 0, .1);
+  transition: all var(--transition-speed) ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.light-mode .blog {
+  background-color: var(--color-gray-5-light);
+  box-shadow: 1px 1px 20px rgba(0, 0, 0, .05);
+}
+
+.blog:hover {
+  box-shadow: 1px 1px 20px rgba(0, 0, 0, .3);
+  transform: translateY(-5px);
+  transition: all .4s ease-in-out;
+}
+
+.blog:hover img {
+  filter: grayscale(0);
+  transform: scale(1.1);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, .8);
+}
+
+.blog img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  filter: grayscale(100%);
+  transition: all .4s ease-in-out;
+}
+
+.blog .blog-text {
+  margin-top: -7px;
+  padding: 1.1rem;
+  border-top: 8px solid var(--color-secondary);
+  background: linear-gradient(to right, var(--color-gray-5), var(--color-gray-6)); /* Subtle gradient */
+}
+
+.blog .blog-text h4 {
+  font-size: 1.5rem;
+  margin-bottom: .7rem;
+  transition: all .4s ease-in-out;
+  cursor: pointer;
+}
+
+.blog .blog-text h4:hover {
+  color: var(--color-secondary);
+}
+
+.blog .blog-text p {
+  color: var(--color-gray-2);
+  line-height: 2rem;
+  padding-bottom: 1rem;
+}
+
+/* contact - improved grid layout */
+.contact-content-con {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  padding-top: 2rem;
+  margin-bottom: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Contact container wrapper */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding-bottom: 0; /* Remove padding, we'll add it to the content */
+  margin-bottom: 60px; /* Space for footer */
+}
+
+.contact-content-con .left-contact {
+  background-color: var(--color-gray-6);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.light-mode .contact-content-con .left-contact {
+  background-color: var(--color-gray-5-light);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-content-con .left-contact h4 {
+  margin-top: 1rem;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: var(--color-secondary); /* Highlight the heading */
+  border-bottom: 2px solid var(--color-secondary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.3); /* Subtle glow effect */
+}
+
+.contact-content-con .left-contact p {
+  margin: 1rem 0;
+  line-height: 2rem;
+}
+
+.contact-content-con .left-contact .contact-info {
+  margin-bottom: 2rem;
+}
+
+.contact-content-con .left-contact .contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem; /* Increased spacing */
+  transition: transform 0.3s ease; /* Add transition for hover effect */
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+
+.contact-content-con .left-contact .contact-item:hover {
+  transform: translateX(10px); /* Slight movement on hover */
+  background-color: rgba(56, 189, 248, 0.1); /* Subtle highlight on hover */
+}
+
+.light-mode .contact-content-con .left-contact .contact-item:hover {
+  background-color: rgba(2, 132, 199, 0.1); /* Subtle highlight for light mode */
+}
+
+.contact-content-con .left-contact .contact-item .icon {
+  display: flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.contact-content-con .left-contact .contact-item .icon i {
+  font-size: 1.3rem;
+  margin-right: 0.5rem;
+  color: var(--color-secondary); /* Highlight icons */
+}
+
+/* Contact icons moved inside left-contact */
+.contact-icons {
+  margin-top: 2rem;
+}
+
+.contact-icons .contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.contact-icons .contact-icon a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--color-gray-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.8rem 0 0;
+  transition: all 0.4s ease-in-out;
+}
+
+.contact-content-con .left-contact .contact-icons .contact-icon a:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.contact-content-con .left-contact .contact-icons .contact-icon a:hover i {
+  color: var(--color-white);
+}
+
+.contact-content-con .left-contact .contact-icons .contact-icon a i {
+  font-size: 1.3rem;
+  color: var(--color-gray-2);
+}
+
+.contact-content-con .right-contact {
+  background-color: var(--color-gray-6);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.light-mode .contact-content-con .right-contact {
+  background-color: var(--color-gray-5-light);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Copyright Footer - only visible in contact section */
+.copyright-footer {
+  display: none; /* Hide by default on all sections */
+  width: 100%;
+  background-color: var(--color-gray-5);
+  color: var(--color-gray-2);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  transition: all var(--transition-speed) ease-in-out;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 0 0 10px 10px;
+  border-top: 2px solid var(--color-secondary);
+}
+
+/* Only show copyright in contact section */
+.sec5 .copyright-footer {
+  display: flex;
+}
+
+/* Remove extra padding from active section since footer is now in normal flow */
+.active.sec5 {
+  padding-bottom: 2rem; /* Normal padding */
+}
+
+.copyright-footer p {
+  margin: 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.light-mode .copyright-footer {
+  background-color: var(--color-gray-5-light);
+  color: var(--color-gray-3-light);
+}
+
+.copyright-footer a {
+  color: var(--color-secondary);
+  transition: all 0.3s ease;
+}
+
+.copyright-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Contact Form Styles */
+.right-contact .input-control {
+  margin-bottom: 1.5rem;
+}
+
+.right-contact .input-control input, 
+.right-contact .input-control textarea {
+  border-radius: 30px;
+  font-weight: inherit;
+  font-size: 1rem;
+  padding: 0.8rem 1.1rem;
+  outline: none;
+  border: none;
+  background-color: var(--color-gray-5);
+  color: var(--color-white);
+  width: 100%;
+  resize: none;
+  transition: all 0.4s ease-in-out;
+}
+
+.right-contact .input-control input:focus, 
+.right-contact .input-control textarea:focus {
+  box-shadow: 0 0 10px var(--color-secondary);
+}
+
+.right-contact .input-control textarea {
+  min-height: 150px;
+}
+
+.right-contact .submit-btn {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.right-contact .submit-btn .main-btn {
+  margin-right: 1rem;
+}
+
+/* Enhanced Send Message button in night mode */
+.main-content:not(.light-mode) .right-contact .btn-con .main-btn {
+  border-color: #8B5CF6; /* Purple accent color for better visibility in dark mode */
+}
+
+.main-content:not(.light-mode) .right-contact .btn-con .main-btn .btn-icon {
+  background-color: #8B5CF6; /* Purple accent color for the icon background */
+}
+
+.main-content:not(.light-mode) .right-contact .btn-con .main-btn::before {
+  background-color: #8B5CF6; /* Purple accent color for the hover effect */
+}
+
+/* Enhanced Send Message button in night mode */
+.main-content:not(.light-mode) .right-contact .btn-con .main-btn .btn-text {
+  color: black !important; /* Force white text in dark mode */
+}
+
+.main-content.light-mode .right-contact .btn-con .main-btn .btn-text {
+  color: var(--color-white-light); /* Use light mode text color in light mode */
+}
+
+/* Revert to original section styling */
+section {
+  min-height: 100vh; /* Changed from fixed height to minimum height */
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3rem 18rem;
+  overflow-y: auto; /* Allow scrolling within sections */
+}
+
+.section {
+  transform: translateY(-100%) scale(0);
+  transition: all var(--transition-speed) ease-in-out;
+  background-color: var(--color-primary);
+  visibility: hidden;
+  position: fixed;
+  height: 100vh; /* Fixed height to viewport height */
+  width: 100%;
+  overflow-y: auto; /* Allow scrolling within sections */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-secondary) var(--color-primary);
+  top: 60px; /* Account for header height */
+  bottom: 0; /* Ensure it extends to bottom of viewport */
+  padding-bottom: 60px; /* Add padding at bottom for better scrolling experience */
+}
+
+.active {
+  visibility: visible;
+  animation: scaleAnimation 1s ease-in-out;
+  z-index: 100; /* Increased z-index to ensure proper stacking */
+  height: calc(100vh - 60px); /* Adjust height to account for header */
+  overflow-y: auto; /* Ensure active section is scrollable */
+}
+
+/* Media query adjustments for contact section */
+@media screen and (max-width: 970px) {
+  .contact-content-con {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .contact-container {
+    margin-bottom: 0;
+    padding: 0 1rem;
+  }
+  
+  .contact-icons .contact-icon {
+    justify-content: center;
+  }
+  
+  .contact-content-con .left-contact,
+  .contact-content-con .right-contact {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+  
+  .copyright-footer {
+    padding: 1.2rem 0;
+    margin-top: 2.5rem;
+    border-radius: 8px;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    bottom: 0;
+  }
+}
+
+/* Additional media query for small screens */
+@media screen and (max-width: 600px) {
+  .contact-container {
+    padding: 0 1rem;
+  }
+  
+  .contact-content-con {
+    gap: 1.5rem;
+  }
+  
+  .contact-content-con .left-contact,
+  .contact-content-con .right-contact {
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .contact-content-con .left-contact .contact-item {
+    margin-bottom: 1rem;
+  }
+  
+  .copyright-footer {
+    width: 100%;
+    margin-top: 2rem;
+    border-radius: 0;
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  
+  /* Ensure sections have proper height on small screens */
+  section {
+    padding: 2rem 2.5rem;
+  }
+  
+  .section {
+    padding: 2rem 2.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .contact-container {
+    padding: 0 0.8rem;
+  }
+  
+  .contact-content-con {
+    gap: 1.2rem;
+  }
+  
+  .contact-content-con .left-contact,
+  .contact-content-con .right-contact {
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .contact-content-con .left-contact h4 {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  
+  .contact-content-con .left-contact p {
+    font-size: 0.9rem;
+    margin: 0.7rem 0;
+    line-height: 1.6rem;
+  }
+  
+  .contact-content-con .left-contact .contact-item {
+    margin-bottom: 0.8rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .contact-content-con .left-contact .contact-item .icon {
+    margin-bottom: 0.5rem;
+  }
+  
+  .contact-content-con .left-contact .contact-item p {
+    margin: 0;
+  }
+  
+  .contact-content-con .right-contact .input-control {
+    margin-bottom: 1rem;
+  }
+  
+  .contact-content-con .right-contact .input-control input, 
+  .contact-content-con .right-contact .input-control textarea {
+    padding: 0.7rem 1rem;
+  }
+  
+  .contact-content-con .right-contact .submit-btn {
+    justify-content: center;
+  }
+  
+  .copyright-footer {
+    padding: 1rem;
+    font-size: 0.8rem;
+    margin-top: 1.5rem;
+    width: 100%;
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  
+  .copyright-footer p {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  /* Improved section handling for mobile */
+  section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .sec5 {
+    padding-bottom: 0 !important;
+  }
+  
+  .active.sec5 {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Very Small Phones (375px and below) */
+@media screen and (max-width: 375px) {
+  .contact-content-con .left-contact,
+  .contact-content-con .right-contact {
+    padding: 0.8rem;
+  }
+  
+  .contact-content-con .left-contact h4 {
+    font-size: 1.3rem;
+  }
+  
+  .contact-content-con .left-contact p,
+  .contact-content-con .right-contact .input-control input,
+  .contact-content-con .right-contact .input-control textarea {
+    font-size: 0.85rem;
+  }
+  
+  .contact-content-con .left-contact .contact-icons {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .contact-content-con .left-contact .contact-icons .contact-icon {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .contact-content-con .left-contact .contact-icons .contact-icon a {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .copyright-footer {
+    padding: 0.8rem;
+    font-size: 0.7rem;
+    margin-top: 1rem;
+  }
+  
+  .copyright-footer a {
+    display: inline-block;
+    margin: 0.2rem 0;
+  }
+  
+  /* Further improvements for very small screens */
+  section {
+    padding: 1rem 0.8rem;
+  }
+  
+  .section {
+    padding: 1rem 0.8rem;
+    height: auto !important; /* Force auto height on mobile */
+    min-height: 100vh !important; /* Ensure minimum height is full viewport */
+  }
+  
+  .active {
+    height: auto !important; /* Force auto height for active sections */
+    min-height: calc(100vh - 140px) !important; /* Account for taller header on mobile */
+  }
+  
+  /* Ensure header nav doesn't take too much space */
+  .header-nav {
+    height: 60px;
+  }
+  
+  /* Adjust control buttons size for very small screens */
+  .control {
+    width: 32px;
+    height: 32px;
+    padding: 0.4rem;
+  }
+}
+
+/* Very Small Phones (320px and below) */
+@media screen and (max-width: 320px) {
+  section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .section {
+    padding: 1rem 0.6rem;
+    height: auto !important; /* Force auto height on mobile */
+    min-height: 100vh !important; /* Ensure minimum height is full viewport */
+  }
+  
+  .active {
+    height: auto !important; /* Force auto height for active sections */
+    min-height: calc(100vh - 140px) !important; /* Account for taller header on mobile */
+  }
+  
+  /* Adjust control buttons for extremely small screens */
+  .control {
+    width: 28px;
+    height: 28px;
+    padding: 0.3rem;
+    margin: 0.2rem;
+  }
+  
+  .control i {
+    font-size: 0.8rem;
+  }
+  
+  .controlls {
+    gap: 0.2rem;
+  }
+  
+  /* Ensure content is visible and properly spaced */
+  .right-header .name {
+    font-size: 1.4rem;
+  }
+  
+  p {
+    margin: 1rem 0;
+    line-height: 1.6rem;
+  }
+}
+
+/* Extra Large Screens (1400px and up) */
+@media screen and (min-width: 1400px) {
+  section {
+    padding: 3rem 25rem;
+  }
+  
+  .home-content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .right-header .name {
+    font-size: 4rem;
+  }
+  
+  .main-title h2 .big-title {
+    font-size: 7rem;
+  }
+  
+  .portfolios, .blogs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Large Screens (1200px to 1399px) */
+@media screen and (max-width: 1399px) and (min-width: 1200px) {
+  section {
+    padding: 2rem 15rem;
+  }
+  
+  .right-header {
+    padding-right: 9rem;
+  }
+  
+  .main-title h2 .big-title {
+    font-size: 5.5rem;
+  }
+  
+  .portfolios, .blogs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Standard Desktop (1200px) */
+@media screen and (max-width: 1200px) {
+  section {
+    padding: 2rem 10rem;
+  }
+
+  .right-header {
+    padding-right: 9rem;
+  }
+
+  .main-title h2 .big-title {
+    font-size: 5rem;
+  }
+}
+
+/* Small Desktop and Large Tablets (970px to 1199px) */
+@media screen and (max-width: 1199px) and (min-width: 971px) {
+  section {
+    padding: 2rem 8rem;
+  }
+  
+  .right-header {
+    padding-right: 5rem;
+  }
+  
+  .right-header .name {
+    font-size: 2.8rem;
+  }
+}
+
+/* Tablets in Landscape (970px) */
+@media screen and (max-width: 970px) {
+  section {
+    padding: 2rem 6rem;
+  }
+
+  .home-content {
+    grid-template-columns: 1fr;
+  }
+
+  .left-header {
+    margin-bottom: 2rem;
+  }
+
+  .left-header .image {
+    margin: 0 auto;
+    width: 90%;
+  }
+
+  .right-header {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .right-header .name {
+    font-size: 2.5rem;
+  }
+
+  .btn-con {
+    justify-content: center;
+    align-self: center;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+
+  .left-about {
+    padding-right: 0;
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .blogs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-content-con {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-content-con .right-contact {
+    margin-top: 2.5rem;
+  }
+  
+  /* Fix for header on tablets */
+  .header-nav {
+    height: 60px;
+  }
+  
+  .controlls {
+    width: 80%;
+    gap: 1rem;
+  }
+}
+
+/* Tablets in Portrait and Large Phones (768px) */
+@media screen and (max-width: 768px) {
+  section {
+    padding: 2rem 4rem;
+  }
+
+  .controlls {
+    width: 90%;
+    gap: 0.5rem;
+  }
+
+  .progress-bars {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolios {
+    grid-template-columns: 1fr;
+  }
+
+  .blogs {
+    grid-template-columns: 1fr;
+  }
+
+  .main-title h2 {
+    font-size: 3rem;
+  }
+
+  .main-title h2 .big-title {
+    font-size: 3.5rem;
+  }
+  
+  /* Fix for header on smaller tablets */
+  .header-nav {
+    height: 60px;
+  }
+  
+  .portfolio {
+    font-size: 1.1rem;
+  }
+  
+  .control {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Medium Phones (600px) */
+@media screen and (max-width: 600px) {
+  section {
+    padding: 2rem 2.5rem;
+  }
+
+  .controlls {
+    width: 90%;
+    gap: 0.3rem;
+  }
+
+  .right-header .name {
+    font-size: 2rem;
+  }
+
+  .main-title h2 {
+    font-size: 2.5rem;
+  }
+
+  .main-title h2 .big-title {
+    font-size: 3rem;
+  }
+
+  .about-container .right-about {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Improved header layout for phones */
+  .header-nav {
+    height: auto;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .portfolio {
+    width: 100%;
+    text-align: center;
+    margin: 0 0 10px 0;
+  }
+  
+  .controlls {
+    width: 100%;
+    justify-content: center;
+    margin: 10px 0;
+  }
+  
+  /* Fixed day-night toggle position to not hide main title */
+  .day-night {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    margin: 0;
+    transform: none;
+  }
+  
+  /* Adjust section padding to account for taller header */
+  .sec1 {
+    margin-top: 140px;
+  }
+  
+  .sec2, .sec3, .sec4, .sec5 {
+    top: 140px;
+  }
+  
+  /* Ensure main title is visible */
+  .main-title {
+    margin-top: 20px;
+  }
+}
+
+/* Small Phones (480px) */
+@media screen and (max-width: 480px) {
+  section {
+    padding: 2rem 1.5rem;
+  }
+
+  .controlls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .right-header .name {
+    font-size: 1.8rem;
+  }
+
+  .main-title h2 {
+    font-size: 2rem;
+  }
+
+  .main-title h2 .big-title {
+    font-size: 2.5rem;
+    opacity: 0.3; /* Make background text more subtle on small screens */
+  }
+  
+  /* Additional fixes for very small screens */
+  .control {
+    width: 35px;
+    height: 35px;
+    margin: 0.3rem;
+  }
+  
+  .control i {
+    font-size: 1rem;
+  }
+  
+  /* Improve form layout on small screens */
+  .right-contact .input-control input,
+  .right-contact .input-control textarea {
+    padding: 0.7rem 1rem;
+  }
+  
+  .right-contact .submit-btn {
+    justify-content: center;
+  }
+  
+  /* Adjust timeline for better readability */
+  .timeline-item {
+    padding-left: 2rem;
+  }
+  
+  .timeline-item .tl-icon {
+    width: 40px;
+    height: 40px;
+    left: -20px;
+  }
+  
+  /* Improved contact section layout for mobile */
+  .contact-content-con {
+    gap: 1rem;
+    margin: 0;
+  }
+  
+  .contact-content-con .left-contact,
+  .contact-content-con .right-contact {
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    margin-bottom: 0.5rem;
+  }
+  
+  .contact-content-con .left-contact .contact-item {
+    margin-bottom: 1rem;
+    background-color: var(--color-gray-5);
+    padding: 0.8rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .contact-content-con .left-contact .contact-item:hover {
+    transform: translateX(5px);
+    background-color: rgba(56, 189, 248, 0.1);
+  }
+  
+  .contact-content-con .left-contact .contact-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .contact-content-con .left-contact .contact-icons .contact-icon a {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .contact-container {
+    padding: 0;
+    margin: 0;
+  }
+  
+  .sec5 .main-title {
+    margin-top: 10px;
+    margin-bottom: 0.5rem;
+  }
+  
+  .active.sec5 {
+    padding-bottom: 0;
+  }
+  
+  /* Enhanced copyright footer for mobile */
+  .copyright-footer {
+    width: 100%;
+    padding: 1rem 0.5rem;
+    margin: 0;
+    border-radius: 0;
+    background-color: var(--color-gray-6);
+    border-top: 2px solid var(--color-secondary);
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    bottom: 0;
+  }
+  
+  .copyright-footer p {
+    line-height: 1.8;
+  }
+  
+  .copyright-footer a {
+    color: var(--color-secondary);
+    font-weight: 600;
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    margin-top: 0.5rem;
+    background-color: rgba(56, 189, 248, 0.1);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+  }
+  
+  .copyright-footer a:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+  }
+  
+  /* Fix for section height on mobile */
+  .section {
+    height: auto !important; /* Allow height to grow with content */
+    min-height: 100vh !important; /* Ensure minimum height is full viewport */
+  }
+  
+  .active {
+    height: auto !important; /* Allow height to grow with content */
+    min-height: calc(100vh - 140px) !important; /* Account for taller header on mobile */
+  }
+}
+
+/* Very Small Phones (320px) */
+@media screen and (max-width: 320px) {
+  section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .right-header .name {
+    font-size: 1.5rem;
+  }
+  
+  .main-title h2 {
+    font-size: 1.8rem;
+  }
+  
+  .main-title h2 .big-title {
+    font-size: 2.2rem;
+  }
+  
+  .control {
+    width: 30px;
+    height: 30px;
+    padding: 0.5rem;
+  }
+  
+  .control i {
+    font-size: 0.9rem;
+  }
+  
+  .left-header .image {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  /* Ensure Download CV button is visible on mobile */
+  .home-content .right-header .btn-con {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
+  /* Simplify animations on very small devices for better performance */
+  .left-header .L-shape {
+    animation: none;
+  }
+  
+  .portfolio-item:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Improved contact section for very small screens */
+  .contact-content-con .left-contact,
+  .contact-content-con .right-contact {
+    padding: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  
+  .contact-content-con .left-contact h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .contact-content-con .left-contact p {
+    font-size: 0.8rem;
+    line-height: 1.4rem;
+  }
+  
+  .contact-content-con .left-contact .contact-item {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0.7rem;
+    padding: 0.5rem;
+  }
+  
+  .contact-content-con .left-contact .contact-item .icon {
+    margin-bottom: 0.3rem;
+  }
+  
+  .contact-content-con .left-contact .contact-icons .contact-icon a {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .contact-content-con .right-contact .input-control {
+    margin-bottom: 0.8rem;
+  }
+  
+  .contact-content-con .right-contact .input-control input, 
+  .contact-content-con .right-contact .input-control textarea {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .contact-content-con .right-contact .submit-btn .main-btn {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .copyright-footer {
+    padding: 0.7rem 0.5rem;
+    font-size: 0.65rem;
+  }
+}

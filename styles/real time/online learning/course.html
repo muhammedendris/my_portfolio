@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - LearnHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Additional styles specific to course page */
+        .course-header {
+            background-color: var(--bg-light);
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .course-header .container {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+        
+        .course-header-content h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .course-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.8rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .course-meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+        }
+        
+        .meta-item i {
+            margin-right: var(--spacing-xs);
+            color: var(--primary-color);
+        }
+        
+        .course-header-image {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .course-header-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .course-content-wrapper {
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .course-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        .course-section {
+            margin-bottom: var(--spacing-xl);
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+        }
+        
+        .course-section h2 {
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .course-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-sm);
+        }
+        
+        .course-features li {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .course-features li i {
+            color: var(--primary-color);
+            margin-right: var(--spacing-xs);
+            margin-top: 0.3rem;
+        }
+        
+        .course-chapters {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .course-chapter {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+        }
+        
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background-color: var(--bg-light);
+            cursor: pointer;
+        }
+        
+        .chapter-header h3 {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .lesson-count {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .chapter-lessons {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .chapter-lessons li {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-xs) 0;
+        }
+        
+        .chapter-lessons li i {
+            color: var(--primary-color);
+            margin-right: var(--spacing-sm);
+        }
+        
+        .instructor-profile {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .instructor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .instructor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .instructor-info h3 {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .course-purchase-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .course-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .guarantee {
+            display: flex;
+            align-items: center;
+            margin: var(--spacing-md) 0;
+            padding: var(--spacing-sm);
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius-md);
+        }
+        
+        .guarantee i {
+            color: var(--primary-color);
+            margin-right: var(--spacing-sm);
+        }
+        
+        .course-includes {
+            margin-top: var(--spacing-md);
+        }
+        
+        .course-includes h4 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .course-includes ul {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .course-includes li {
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+        }
+        
+        .course-includes li i {
+            color: var(--primary-color);
+            margin-right: var(--spacing-sm);
+            width: 16px;
+        }
+        
+        @media (max-width: 992px) {
+            .course-header .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-header-image {
+                grid-row: 1;
+                margin-bottom: var(--spacing-md);
+            }
+            
+            .course-content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-purchase-card {
+                position: static;
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .course-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">LearnHub</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Courses</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login / Sign Up</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Course Container -->
+    <div id="course-container">
+        <!-- Course content will be dynamically inserted here by script.js -->
+        <!-- The structure is defined in the displayCourseDetails function in script.js -->
+    </div>
+
+    <!-- Related Courses Section -->
+    <section class="related-courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>You Might Also Like</h2>
+                <p>Similar courses you may be interested in</p>
+            </div>
+            <div class="course-grid" id="related-courses">
+                <!-- Related course cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>LearnHub</h3>
+                    <p>Your gateway to quality online education and professional development.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="catalog.html">Courses</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Programming</a></li>
+                        <li><a href="#">Business</a></li>
+                        <li><a href="#">Design</a></li>
+                        <li><a href="#">Languages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@learnhub.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education St, Learning City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LearnHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/courses.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Additional course page specific JavaScript
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load related courses
+            const relatedCoursesContainer = document.getElementById('related-courses');
+            if (relatedCoursesContainer) {
+                // Get current course ID from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const courseId = parseInt(urlParams.get('id'));
+                
+                if (courseId) {
+                    // Get current course
+                    const currentCourse = getCourseById(courseId);
+                    
+                    if (currentCourse) {
+                        // Get courses in the same category
+                        const relatedCourses = courses.filter(course => 
+                            course.category === currentCourse.category && course.id !== courseId
+                        );
+                        
+                        // Display up to 3 related courses
+                        relatedCourses.slice(0, 3).forEach(course => {
+                            const courseCard = createCourseCard(course);
+                            relatedCoursesContainer.appendChild(courseCard);
+                        });
+                    }
+                }
+            }
+            
+            // Chapter accordion functionality
+            const chapterHeaders = document.querySelectorAll('.chapter-header');
+            chapterHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const chapter = header.parentElement;
+                    const lessons = chapter.querySelector('.chapter-lessons');
+                    
+                    // Toggle visibility
+                    if (lessons.style.display === 'none') {
+                        lessons.style.display = 'block';
+                        header.querySelector('i').classList.replace('fa-chevron-down', 'fa-chevron-up');
+                    } else {
+                        lessons.style.display = 'none';
+                        header.querySelector('i').classList.replace('fa-chevron-up', 'fa-chevron-down');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
